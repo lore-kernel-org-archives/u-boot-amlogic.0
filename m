@@ -1,61 +1,62 @@
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.43815.1796076494704929216
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.43827.1796076536895310400
  for <u-boot-amlogic@groups.io>;
- Mon, 30 Nov 2026 14:08:14 -0800
+ Mon, 30 Nov 2026 14:08:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=Rnb8HIJk;
- spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+iav.iav.lv@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=VqaT4Riu;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+iav.iav.lv@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B15F7437AC;
-	Mon, 30 Nov 2026 22:02:11 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 655E160D01;
+	Mon, 30 Nov 2026 22:02:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796076131;
-	b=QnieETWKJjPbgGS9if3/kBozbFShlIF/luBTw3JQ9rehLbFVU4dtLLmA5PjwmNifHlqC
-	 zzKlZgPPBPdbhhhvNRD4VQzKcT5Su604kSKFs0eG5IiNxJzu0vTD406IJBN+jHTU6NVDP
-	 zjExiR/E2qdsdJD7X7HYdNDp1TkH9D239o8UosfDyRvvE7XwZ60avH3bPwE9+9zRW9QPA
-	 eGyCLKRGsCprOFuWBZdasqUjuubO3EB6+w12zc+IpKkJWp26CcpF5xJX7OoPiHvT1ZLyi
-	 AFXGMkpR9cpW7u+uAqrpfpb6kfij0ITzgE0oTgg9BPn6eNgonJxkRMlO28ZDqkrwMxg==
+	t=1796076120;
+	b=V3cbh47nCssVfct+iESyGsjUNjAoYgatjQW2gzHEbVhA3ALxbLCsR0/BDusCP+/2+yK1
+	 2YiGq2VCZngS59BBI1OIeBYcyBWjio+adECrOJPAZ8/iCjzppqeQmdkZfghS6NmTYuSpC
+	 Vywvua9LxsqaAQjQrhkVGHGxd2/GQALXsDgp/t6vC5vjvZtv2JH2XFtDNOdv8PFKGp+fP
+	 dGGKSmz2I/nhiqkDZytip8+DHJ384ojKzSi7m3QIzX/MZjBsjnqaqZ5eQ9iABfyug75GI
+	 nNaSVnqwTlC1fnPQwQ5BYiODtrM6B4alPnB3mX0GYiySfxgfmbdS5NzjA5ZCIc5XeVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796076131;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1796076120;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZO7NhGx01a6cjCU/gvKZqKjQ5Ylp8OlECo2hkgcoUKk=;
-	b=Man1zIFqsPAa4XKJ3u8pZVzn0c4thGnPoUt7xZhAQceWwHcWDfelRQfMqrBuiUI0D+xg
-	 YJV5h8i0dTGkAYLxRMzin5jdMo4EKZfiEkZ4Pijz1nLmadVWoxjh8eUGz4okrX4neXrKo
-	 eiMdjyR7EkVbeg4vkYihSxrdN6L29eUEVLEqXvO960ELk3TkdAG2p0SYd5LeU53sheJm+
-	 VrAMv/fB6Dx1l+7VgR5Lmnwckxz0rxoQocVnxYffrwz5TjyYi/wQJZv5MCoKpvJxtFwZB
-	 ccHR1NMVrWlXrsDunsI0JILjgOEEzD5TF4pGRTsaesFd9JgvBw/pdNdxyi+NoDuUV8g==
+	 X-Original-From:Reply-To;
+	bh=cR1V1RG0a4bqUxWSwGE/u4ngWSaFP+QB6rfkME92NX8=;
+	b=sQo0QAp5nIgTj0F2buJPSqHGHUvRmEj+1HtxyX93Pnd18YCPrfJsCKtuJvfq2Y8UmjOs
+	 GLQhdEeOpfOP9NSgquu1NzKKjfl27LL1wH9wIRVTzpK8qBAy0WtRBBYoNEopJC650SJ6W
+	 2P+j+D6SWMG65F9TjyCwdNpISt5zD0VQkr/38D4tkgqz41aPl11etoj0wJOYjeRCT2E2B
+	 aPmgyWupuZH2ewt3doVCiYPCTWmtnWR5cZeHXnKIIN83QIyRJaIgrRdoOxl3CxV3tO8Uh
+	 5JjoDDtTH71ZIrM1c5YZ+6B9HATFZUrUxGCNLwmQN4AJ789IdZ5egkFPrF2I/Er9efw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 76E4D1F00898;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B21B1F000C1;
 	Mon, 30 Nov 2026 22:01:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796076131;
-	bh=ZO7NhGx01a6cjCU/gvKZqKjQ5Ylp8OlECo2hkgcoUKk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Rnb8HIJkSLERawB68EOIcXk3EWLWbX8ANnZ8oY6Vr0lk2E3Y4ykSloi13BE/9+GEF
-	 ejBR6cSb2FPSgBYtHssZxkzcA+pV+L0cKoSZV2/MdDHPcL1eolFIt3vyPjAu3zAcIt
-	 uoe/nNqustiOZgkAf4RR+c/3kOMNP0LGss8fg8QkAn5JHSyYyeyU4WJaWBG4W+wovT
-	 Y+wn9fiWLtPVJjlpp4zbIEhG6FYv0LwrnPd4Jj71coypZYVWWAEb0qub57TdQpjMC5
-	 CHn9b6iMUVZe2TNT8mzr4hNrhFphBcm3sWdJFNiHbrTuT8vkcd0Up/vW0TZ4h/sKk4
-	 ShihRX5p76hcg==
+	s=k20260515; t=1796076120;
+	bh=cR1V1RG0a4bqUxWSwGE/u4ngWSaFP+QB6rfkME92NX8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VqaT4RiultEbd+xbDKYPdRRp6OL2ZocSHCIrnA/khsmu68xX7mLeooGROQrGbq/lI
+	 Ob0kaMSr/IsAAkvgSoX3wAU4bPV4MCmFzxAaN5+y1coXQuJEMjxstV2sMRb/G3kVUz
+	 1D0RfcgvHO/SADcarGK2IfwbCMVxgJfdJFWUp4+To/aj/63gXE8aWe5XI3KUQhA7US
+	 Lxf78fmEYK15aCbF4XWfoaRGiByLVvxUQB36CPsJyv3D7CkZfiv6pJapH7JS+y6cxC
+	 PxlkZmMuRCnfJdawYSHtyAH2ZDtKkbF7aA1X+JtSHJU3mRoyQbIHpZh4WN/x7Hp3K1
+	 dB+S/aMt2IMvQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 04D184EA48;
-	Mon, 30 Nov 2026 22:01:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AC9AA4EA0E;
+	Mon, 30 Nov 2026 22:01:57 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 30 Nov 2026 22:01:46 +0000
-Subject: [PATCH 2/5] arm: dts: meson-g12b-odroid-n2-u-boot: resample the eMMC input
+Subject: [PATCH 0/5] mmc: meson_gx_mmc: resample and DDR52 for the ODROID-N2 eMMC
+Date: Mon, 30 Nov 2026 22:01:44 +0000
+Message-Id: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
 MIME-Version: 1.0
-Message-Id: <20261130-n2-emmc-adj-ddr52-v1-2-95dbefeda608@iav.lv>
-References: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
-In-Reply-To: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAEjyDWsC/x3MQQqAIBBA0avErBtQM4OuEi3MmWqCLBQiiO6et
+ HyL/x/InIQz9NUDiS/JcsQCXVcQVh8XRqFiMMo4rRuF0SDve0BPGxKl1qClEGzTsZush9KdiWe
+ 5/+cwvu8H+PlsaGMAAAA=
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Sean Anderson <sanderson@brivo.com>, u-boot-amlogic@groups.io, 
  u-boot@lists.u-boot-project.org
@@ -65,13 +66,13 @@ Cc: Tom Rini <trini@konsulko.com>,
  Tanmay Kathpalia <tanmay.kathpalia@altera.com>, Nick Xie <nick@khadas.com>, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2660; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2303; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=Jg2VHqyDliYUTnvbuZ9Q6t0WCOh2DQU+HxjardxYxmc=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8n4LnHpy16tpMdxkH9jPc+TWzsh6vfME1zSNDcf8Jm
- Wl7jF597ihlYRDjYpAVU2SZcEjjVsaSq3/9PcwfwMxhZQIZwsDFKQAT+SnIyHBhtZBF01bjovio
- T1uWHYl+0xJxQaDq5JmLrz69T+K/33KEkeEn26vWeLPf/d9Zv8+9P8PTi7nhAt+M1wt3bRK6avd
- 021pOAA==
+ bh=W5nfhy1KR075jK54Dbvijp+kzm3FNdN1Svi4trPe9/A=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8n4IOuc1cunjhLz+5dd8mKLwxmB4yvy6OXzKA8eN9h
+ s5HpnbGHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi2aKMDHuyp6S+n9ggx3dE
+ 0JRhrcVWY1ndPQfzL/JWTlxtutLiLhsjw28xI9XGmuZkttZfD/2KVKbs7g2sty68GJG88Nzb+wu
+ f8gEA
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -81,71 +82,56 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <u-boot-amlogic.groups.io>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <u-boot-amlogic@groups.io>; Mon, 07 Dec 2026 10:48:34 -0000
-X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3170
-
-From: Igor Velkov <iav@iav.lv>
+X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3166
 
 Since commit f7e3eaebd300 ("mmc: meson: Parse devicetree properties") the
-max-frequency from the devicetree, 200 MHz for the ODROID-N2 eMMC,
-replaces the 40 MHz limit of the driver, and high speed mode runs at
-50 MHz. With core phase 180, TX phase 0 and ADJUST not written, at that
-clock:
+eMMC clock of ODROID-N2 and N2+ in high speed mode is 50 MHz instead of
+40 MHz. With core phase 180, TX phase 0 and ADJUST reading 0 (no input
+resampling), the N2+ falls back to a 1-bit bus and reads on the N2 are
+intermittent.
 
-- N2+, Kingston Y29128: CRC errors in the 8-bit and 4-bit bus tests,
-  fallback to 1 bit, multi-block reads fail there.
-- N2, Kingston Y29128: about 120 of 121 boots passed on one day, 0 of 15
-  reads of 256 MiB over 5 cold boots on another.
-- N2, SanDisk SDW32G: reads and writes fail.
+Patches 1 and 2 add a U-Boot-only "amlogic,adj-delay" property for the
+input resampling delay and set it on the N2 eMMC. They fix a regression
+of v2027.01: f7e3eaebd300 went in for v2027.01-rc1. The delay is set per
+board and not as a SoC default because it is tested only on N2 and N2+.
+HS200 with tuning, as Linux uses on these boards, is not available: the
+driver has no tuning.
 
-A clock phase does not fix all modes: on N2+ with SDW32G 8-bit high speed
-mode needs TX phase = core phase + 90 degrees, and legacy mode reads fail
-with that setting.
+Patch 3 stops the clock while the rate changes, as Linux does. Patches 4
+and 5 let a board opt in to DDR52, which the MMC core already tries first
+when the node has "mmc-ddr-1_8v", and enable it on the N2 eMMC. Patches 3
+to 5 are not fixes and can wait for next.
 
-With ADJ_EN set, core phase 180 and TX phase 0, the failing ADJ_DELAY
-values out of 0..19 in high speed mode (the clock divider at 50 MHz is
-20) are 10 on N2 with Y29128 and with SDW32G, 9..10 on N2+ with SDW32G.
-Set the delay to 4; it applies at all clock rates, including card
-identification. Debug builds writing ADJUST = 0x00042000 (ADJ_EN,
-ADJ_DELAY 4) passed 240 of 240 reads of 256 MiB and 80 of 80 writes of
-16 MiB over 20 cold boots of four board and module pairs: N2+ with
-SDW32G, N2 with Kingston Y29256, Y29128 and SDW32G.
+On N2 with a SanDisk SDW32G a read of 256 MiB plus crc32 takes 13.8 s at
+24 MHz in the Armbian build of U-Boot v2026.07, 7.5 s in high speed mode
+at 50 MHz and 4.9 s in DDR52.
 
-Tested with this and the previous patch, started with "go" from an
-Armbian build of U-Boot v2026.07. Reads are 256 MiB compared with a read
-from that U-Boot, writes are 16 MiB read back, with CLOCK = 0x254 and
-ADJUST = 0x00042000 on the eMMC each time:
+This replaces "arm: dts: meson-g12b-odroid-n2-u-boot: limit the eMMC to
+40 MHz" <20261128-n2-emmc-40mhz-v1-1-fbfa199affdd@iav.lv>, which capped
+the clock instead of moving the sampling point.
 
-- N2, SanDisk SDW32G, 3 cold boots: "MMC High Speed (52MHz)", 8-bit;
-  9 of 9 reads, 3 of 3 writes.
-- N2+, Kingston Y29256, 2 warm resets: "MMC High Speed (52MHz)", 8-bit;
-  6 of 6 reads, 2 of 2 writes.
+The bus speed matters to us because we copy, back up and deploy whole
+partition images of 1-3 GB with U-Boot.
 
-Linux runs these boards in HS200, and its resampling tuning sets ADJ_EN
-with a delay of its own: 2 on N2 with Y29256, 0 on N2+ with SDW32G.
-
-ODROID-N2 and N2+ run the same U-Boot build with this devicetree.
-
-Fixes: f7e3eaebd300 ("mmc: meson: Parse devicetree properties")
-Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi | 5 +++++
- 1 file changed, 5 insertions(+)
+Igor Velkov (5):
+      mmc: meson_gx_mmc: add the amlogic,adj-delay property
+      arm: dts: meson-g12b-odroid-n2-u-boot: resample the eMMC input
+      mmc: meson_gx_mmc: stop the clock while changing the rate
+      mmc: meson_gx_mmc: support DDR52 on boards that ask for it
+      arm: dts: meson-g12b-odroid-n2-u-boot: use DDR52 on the eMMC
 
-diff --git a/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi b/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi
-index a92f9e9ff13..d1da59563ed 100644
---- a/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi
-+++ b/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi
-@@ -11,3 +11,8 @@
- 	status = "okay";
- 	vref-supply = <&vddao_1v8>;
- };
-+
-+/* The driver does not tune the input resampling, use a fixed delay */
-+&sd_emmc_c {
-+	amlogic,adj-delay = <4>;
-+};
+ arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi      |  6 +++
+ .../mmc/amlogic,meson-gx-mmc.txt                   | 26 +++++++++++
+ drivers/mmc/meson_gx_mmc.c                         | 53 ++++++++++++++++++++--
+ drivers/mmc/meson_gx_mmc.h                         | 10 ++++
+ 4 files changed, 90 insertions(+), 5 deletions(-)
+---
+base-commit: 40bafcab3bea0511eb3925da2f0fdc1df9758e3d
+change-id: 20261130-n2-emmc-adj-ddr52-4dcc437e6b4a
 
+Best regards,
 -- 
-2.43.0
+Igor Velkov <iav@iav.lv>
 
 
