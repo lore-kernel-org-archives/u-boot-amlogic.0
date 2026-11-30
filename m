@@ -1,77 +1,77 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6773.1795822169107993827
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.43816.1796076494784209747
  for <u-boot-amlogic@groups.io>;
- Fri, 27 Nov 2026 15:29:29 -0800
+ Mon, 30 Nov 2026 14:08:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=mUl1ZVJY;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+iav.iav.lv@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=LYjHrELW;
+ spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+iav.iav.lv@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 042006013B;
-	Fri, 27 Nov 2026 23:29:28 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 034B34086F;
+	Mon, 30 Nov 2026 22:02:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795822167;
-	b=Hn1hPNZIc8Ya32/B64kdlQzReupxsltnd3CGnFC9GauDuBed06BPRAA7oXy1Fzq0X830
-	 AtI1aEqvpsQcdkE2OhPuww6teFZMGZGAiU3xKqPkwrXVHk9fFktohqCVfseMurCrX7ndF
-	 OTEMUQJZa35HSmnZgmWn98/q8o5BkrQf4v0Yed3i0hHpo4b23UgkmduslEVVl8sWOBqYT
-	 /fUb702ONgl8EUYUrOVv9tEm695deiXnd12poNwEXQ54qOkAvuNcwbpwKx92uPWY7p7XP
-	 697q7T5U/SLxsPfk5Z/CP/ISA5hBQsy23yNzaLyo2NfHlP9weVh4VO3Tj3nyrEo/0Sg==
+	t=1796076126;
+	b=ha57JEKtUZSwq9ZLFQbjZ+6LMrUUv4tdnZ/3m89nlfstyLyPcn/kiz4PdLgOQMZKzUvk
+	 u7IQHDTTCNOSElbjcdDifn6l7xsOb/9juC9n0M9zlAAn2vB9W9V1VmqSn/Umf7mhmzg0R
+	 QYdegv4Ayzcat1XVCuSsZhq0lRGFSaLYrRQ1IWU1tPqTzegZRg+Axp11OqgEU9crFAZFa
+	 cneF/k7MLSDNqwfsNjvAzCxJn4WIgPJCLC34aEhVt3fkEw8FoXmW5ubWKO2OAnjjm1Kd2
+	 BmMTc10WUnpZBdKzgpCfT+6oQBvq3XgozwuhP+IUBptR4suOOFkb4U8vmAi/+pYJS3A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795822167;
+	c=relaxed/relaxed; t=1796076126;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=U0MxB/X9dac5fzJfprVWkDwEoVZuVhO5L0PDhTER49w=;
-	b=oRvIaomj4Hg76/rk559cBZScDctM00+P/IvmiuPBlMZFJNexCOQMtLnktTNjsbpwUkGm
-	 j2PPIeYPh6Yiv/A0so0fqWokLytRkf7AtOFuP0nKlUILMgJUXJecSR7DvKrmO2Lxj0QFz
-	 ESoMgpnKMDpOZpsa8sSHxi3GwVHfETL6BV6ZkEeUpaypKNEFxppe8LhGlNPXmaOCENzK+
-	 fY8KSpkQg/2pbujGuY0z/sJxQeyqDMMajaDr1/f6pA8DDbnYokmOsbid2W2ifu31TTWod
-	 CCatg3BbZuiDGpDcybL+q2+4+klIq8qEjeZ4mlWgeWiuAihguQtXm+UXV3iQ/s5HrPw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nUBgnz/EMp7Tu0oLymWWlXAAuWAzjnp5SVjrDH7i6ac=;
+	b=NKDF6QhLdACx8/dqB6Qt15OsmSh/AEYKdBjJUOyVs+V2irkLBQQDTpBMknvZSzVEoS5u
+	 vshjWsnFXqii+oP7yHwLUWh/EuGBBAkGUTtqN4x14bX9BNjqIYyyy46IN+NXZmsrBhfJ+
+	 Qo/ct7bZZogQVl8JCRUckg+dDl3ztqQYdX+o1lsKTAm/b8Ad5KeatReNFg6d8QZXtHUI/
+	 zt3vCP+2ERwsLNI+8UIIDwMS1w6aCOcYLNlHOjRPw3KXkng4TlRmRAkq642NAwtCPO1An
+	 f0iTXenaxyI3pJhqA6CH+oezaufWGcByFNb6XFZfWv178T6lGzDBnNDkrtf7TYkfDqw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9AE941F00899;
-	Fri, 27 Nov 2026 23:29:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DBC01F00899;
+	Mon, 30 Nov 2026 22:01:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795822167;
-	bh=U0MxB/X9dac5fzJfprVWkDwEoVZuVhO5L0PDhTER49w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mUl1ZVJY+qnLBpwmnYkvNNoU/snN9BvHqjtYbIrs5MKjzK+SyCii7v24xPl5SyjmG
-	 4g7+ge/DytYRkqENXiwEVx7Nf+544LV9HKO0SMn69QMns2uNauI4GXZCwx6WiEH7ls
-	 4l1Iuf6CEY/FAZiW6/Yh8lQBNkQRiO7ssCxrLaQwkCyo/s/x+scucc0+nDL9h5ZfhQ
-	 VDs/w1BxNGipRT5CLOFFsST+3I0SPgrIzvhKetXjxBbfbKham9Pg+WlcE95l0mOgCQ
-	 sGqtnsXHG5Rm0L0FnRT82lPxYuTIZAyEpBjKtdvp5ApQuiVH9lbGQs5OF68qP1Q9ix
-	 CK9Uv8hATg+fw==
+	s=k20260515; t=1796076126;
+	bh=nUBgnz/EMp7Tu0oLymWWlXAAuWAzjnp5SVjrDH7i6ac=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LYjHrELWyfNrO4J9Ihx794eVUQYLNv7TusptYjkT9y6O01rTG5e0t/dc70YdT88tX
+	 qxGt4Zx8gCBdHwPPwmOdwSIS9W4hQOwpqA/fLd95AzcqwlW5K0LCGQKdbGVVeTo7qJ
+	 QjbFcSXjT1a0Yk2wbLAMD7roUq3r+iiSG5OFSiD0klcyoIntBDuHfWCx9wqyLCADFD
+	 a6tvpgrzBN5Dsp/wzxSjMDpHctEiex1NsIYvqJ85YGS04j6WhOaOfyTQSOBi9p6Qnn
+	 yt10Trb1EfCVosT16ebgbbqPj1CNalPsQk27wa/W4XfusRoZBiZCfLCQdNND9IqSyr
+	 GQ3YJAXAAAOHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A6224DE75;
-	Fri, 27 Nov 2026 23:29:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 27E404EA4C;
+	Mon, 30 Nov 2026 22:01:58 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sat, 28 Nov 2026 01:29:18 +0200
-Subject: [PATCH] arm: dts: meson-g12b-odroid-n2-u-boot: limit the eMMC to 40 MHz
+Date: Mon, 30 Nov 2026 22:01:47 +0000
+Subject: [PATCH 3/5] mmc: meson_gx_mmc: stop the clock while changing the rate
 MIME-Version: 1.0
-Message-Id: <20261128-n2-emmc-40mhz-v1-1-fbfa199affdd@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAE0SCmsC/x3MQQqAIBBA0avErBtoVDK6SrQIm3IWWihEJN09a
- fkW/xfInIQzjE2BxJdkOWIFtQ04v8SdUdZqUJ3qidSAUSGH4NB0wT+oedicJXLWaKjNmXiT+/9
- N8/t+sV22IV8AAAA=
+Message-Id: <20261130-n2-emmc-adj-ddr52-v1-3-95dbefeda608@iav.lv>
+References: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
+In-Reply-To: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Sean Anderson <sanderson@brivo.com>, u-boot-amlogic@groups.io, 
  u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, 
  Ilias Apalodimas <ilias.apalodimas@linaro.org>, Peng Fan <peng.fan@nxp.com>, 
- Jaehoon Chung <jh80.chung@samsung.com>, Nick Xie <nick@khadas.com>, 
+ Jaehoon Chung <jh80.chung@samsung.com>, 
+ Tanmay Kathpalia <tanmay.kathpalia@altera.com>, Nick Xie <nick@khadas.com>, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1977; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2007; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=zSkjLbhWCVDhiJZZwds1KL7JCuIcaS4Ezoeg897SLYs=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlcQv6f9x67foVvz/UXbOtk1z/wmC+lJrr/nj4vR6NlK
- u/1I/PtO0pZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEQj4wMmzI67B8tNHen81w
- wZX9E6Ye+HHq/8UGeaXAjB0i7h0bp2YxMvxNVBJismuTr7vbE35a1sn4/6L1qhEela58pQXdS5R
- mMgEA
+ bh=3gneFZ0WOPcLBd3/iI0kaalnGMnWvHtPZ5CkxaVKrzs=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8n4KP6fUb72sx3OxyuUu2J3hm8iX9M190k0W7mKojY
+ kr+75jaUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACbC78nIcHLP+oVHK/f12Nrw
+ S3YqOb07bZ5ZybGj9GWibXcxD2OIJSPDleU3TU8/LZzx/Kukxdrfao35pX/cnpZO93A/qlYU6Mf
+ PDQA=
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -80,59 +80,70 @@ Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <u-boot-amlogic.groups.io>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <u-boot-amlogic@groups.io>; Mon, 30 Nov 2026 16:34:02 -0000
-X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3163
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <u-boot-amlogic@groups.io>; Mon, 07 Dec 2026 10:48:34 -0000
+X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3165
 
 From: Igor Velkov <iav@iav.lv>
 
-Since commit f7e3eaebd300 ("mmc: meson: Parse devicetree properties")
-the max-frequency of 200 MHz from the Linux DT replaces the 40 MHz
-limit of the driver, and U-Boot runs the ODROID-N2 eMMC in High Speed
-mode at 52 MHz, 50 MHz after the clock divider. The meson_gx_mmc
-driver has no tuning and uses a fixed clock phase, and the defconfig
-has no HS200.
+meson_mmc_config_clock() writes the CLOCK register, and ADJUST on boards
+with "amlogic,adj-delay", without stopping the clock.
 
-On an ODROID-N2+ with a Kingston 128 GB eMMC (Y29128) the EXT_CSD
-read-back after the bus width switch then fails with CRC errors on
-DAT0-2 and DAT5 in 8-bit mode and on DAT0-2 in 4-bit mode. U-Boot falls
-back to 1-bit, where multi-block reads fail too. At 40 MHz the same
-board runs 8-bit and a 256 MiB read matches the crc32 from Linux. The
-same module in an ODROID-N2 ran 15 of 15 starts at 40 MHz and had one
-failed session in about 120 starts at 50 MHz.
+Set CFG_STOP_CLOCK before these writes and clear it after them.
+meson_mmc_clk_set() in Linux stops the clock in the same way during the
+rate change. Linux does not write ADJUST there; this driver writes it
+with the clock stopped as well.
 
-Limit the eMMC to 40 MHz again, the limit from commit 8fa0db145f6b
-("mmc: meson_gx_mmc: reduce maximum frequency"), which is also what
-the Hardkernel U-Boot for the board uses without HS200; the ODROID-N2
-and N2+ share this DT. The limit goes into the board DT rather than
-the driver, since the DT describes the hardware.
+This applies to all boards and cards.
 
-Fixes: f7e3eaebd300 ("mmc: meson: Parse devicetree properties")
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
-Tested by starting the builds with load + go from U-Boot v2026.07.
----
- arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/mmc/meson_gx_mmc.c | 7 +++++++
+ drivers/mmc/meson_gx_mmc.h | 1 +
+ 2 files changed, 8 insertions(+)
 
-diff --git a/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi b/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi
-index a92f9e9ff13..d6cb2f3c245 100644
---- a/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi
-+++ b/arch/arm/dts/meson-g12b-odroid-n2-u-boot.dtsi
-@@ -11,3 +11,7 @@
- 	status = "okay";
- 	vref-supply = <&vddao_1v8>;
- };
+diff --git a/drivers/mmc/meson_gx_mmc.c b/drivers/mmc/meson_gx_mmc.c
+index 49d16244829..9139f88c2dc 100644
+--- a/drivers/mmc/meson_gx_mmc.c
++++ b/drivers/mmc/meson_gx_mmc.c
+@@ -50,6 +50,7 @@ static void meson_mmc_config_clock(struct mmc *mmc)
+ 	struct meson_mmc_plat *pdata = mmc->priv;
+ 	uint32_t meson_mmc_clk = 0;
+ 	unsigned int clk, clk_src, clk_div;
++	u32 cfg;
+ 
+ 	if (!mmc->clock)
+ 		return;
+@@ -88,10 +89,16 @@ static void meson_mmc_config_clock(struct mmc *mmc)
+ 	meson_mmc_clk |= clk_src;
+ 	meson_mmc_clk |= clk_div;
+ 
++	/* As in Linux: stop the clock while the rate changes */
++	cfg = meson_read(mmc, MESON_SD_EMMC_CFG) | CFG_STOP_CLOCK;
++	meson_write(mmc, cfg, MESON_SD_EMMC_CFG);
 +
-+&sd_emmc_c {
-+	max-frequency = <40000000>;
-+};
+ 	if (pdata->adjust)
+ 		meson_write(mmc, pdata->adjust, pdata->adjust_reg);
+ 
+ 	meson_write(mmc, meson_mmc_clk, MESON_SD_EMMC_CLOCK);
++
++	meson_write(mmc, cfg & ~CFG_STOP_CLOCK, MESON_SD_EMMC_CFG);
+ }
+ 
+ #if CONFIG_IS_ENABLED(DM_MMC)
+diff --git a/drivers/mmc/meson_gx_mmc.h b/drivers/mmc/meson_gx_mmc.h
+index 67babac123d..54d7381a0ad 100644
+--- a/drivers/mmc/meson_gx_mmc.h
++++ b/drivers/mmc/meson_gx_mmc.h
+@@ -54,6 +54,7 @@ enum meson_gx_mmc_compatible {
+ #define   CFG_RC_CC_MASK		GENMASK(15, 12)
+ #define   CFG_RC_CC_16			(4 << 12)
+ #define   CFG_SDCLK_ALWAYS_ON		BIT(18)
++#define   CFG_STOP_CLOCK		BIT(22)
+ #define   CFG_AUTO_CLK			BIT(23)
+ 
+ #define MESON_SD_EMMC_STATUS		0x48
 
----
-base-commit: 40bafcab3bea0511eb3925da2f0fdc1df9758e3d
-change-id: 20261128-n2-emmc-40mhz-3e8fc711c743
-
-Best regards,
 -- 
-Igor Velkov <iav@iav.lv>
+2.43.0
 
 
