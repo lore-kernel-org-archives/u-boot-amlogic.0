@@ -1,59 +1,59 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.43828.1796076536895437833
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.44221.1796076494703918045
  for <u-boot-amlogic@groups.io>;
- Mon, 30 Nov 2026 14:08:57 -0800
+ Mon, 30 Nov 2026 14:08:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=gztUxuHS;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+iav.iav.lv@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=ZrJBaQoT;
+ spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+iav.iav.lv@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E7BA361272;
-	Mon, 30 Nov 2026 22:02:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7E18440780;
+	Mon, 30 Nov 2026 22:02:04 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796076130;
-	b=Xj1lAt5h+KRyaVZIahc/eLIdH139IeN6v5/GK7gEIq+VZ33vUqE6p5OCkKOozAo2v6q7
-	 O5j4QjG37tNO+NbpNyGr/gplj7mgU6zwU2bQJ7zBrmRqsxtBpoDt1kGpQwNOZF479yTfU
-	 TOVdxIkeXbyGqIjAoK5jStHo3W0EtxUc+KuC9LTaejf8+8/ByO1mlNx+Sg2+VrS4Y8aGs
-	 JJ4F3sTYiL65M9CEl5fqtsLDSXpKJDgiJjnK6BIwHWlliqA6MKVy86j5lo+1Z8hnJqUF3
-	 Yy0T+vVZnmqKhBCtN/X9IQ5F3eeVFqxRkFxJU1mgFbfbak8osgcqb77CUX36pCsXvNQ==
+	t=1796076123;
+	b=GAGAvARjR1r5exnyblFqBUW+y/ImZx+ucWwwbe3lUxm0l9m7pGmSvtYdXhatgP/nd0Ue
+	 2Spf8JM6HS8W+gpogbP0/eZDTNXxiq/jHK3uHUHCt0bw4ysi+7JvjGQl2iEGwuKzdeay/
+	 7VSzZbc5rNxrkYZL6TjjzMiKygDuOM1yYKGF1A7MFM+OeS8qB3+Lbk1DJUiEqvpm5kFxg
+	 HqOB4QUXnMmF06cHZf0RyJmahRFwWXuDuIqmYN1nysVIKR/eAMC+ELtGnZ3D2eYx+5iXV
+	 BttdezonLAjoxFTW6Pov5HWxu6Qm54CAC5FCdjycVGA2ypXUWFDysvnXI7JIkWp362g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796076130;
+	c=relaxed/relaxed; t=1796076123;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uK37ajim6ceaBhsKKt3DVS5LEbIRJv2hbPdjFEm2DCM=;
-	b=TWbpyUMdLqTE7h7Qwqd2lT8uSWivAchj9QT25Lot+hpkLkWckXXKh+xDVx7rzLAzhLkA
-	 4eDX3F32Fy3oZOJNDbthgAY2PftnQRQjJ5oriach4WPN9jZ4BtoPj8qahdf5z61+AGU50
-	 aF/za7r1ThELfz/DMAT6kNShEXAybdZVmqko3/IbC1KrTviEPR4+JL6LN40lrEpNqkpQc
-	 GbMHny6Pb9b/lCaGMLb6KfysR7BAeh5EYuVA7JF+hSZ0arg55TOcJwGR3rSUcBy3zn0oD
-	 FNJWKJ7FhnPQ4jS3tKvAb5lcNe5Iph3Q87ff3Cq+eoRzcLY6Tk4l0LD+JHaJmy2pZnw==
+	bh=MX07Zh4s6x08LbmEVZL4IBRQK0hLOE7eMcsJKbsKk70=;
+	b=F+EW86yyRCmCXTAnK1zBbY6j036ntogvz70Hsy7PZLJMZIWqOkd6vv08E4NvnrGll1Ca
+	 WZgIYWsnHrEVSWi/c3/UeaDgNV/JC4AX7KzGtA7RUeh8UXrrvmDtY6SIndk5bL9SW1g9c
+	 WupVtKCN/YJkePM9C73ShDwFnfkxl6ZiP47RpD4tIiaV/o+43JZk4MC1CHwFRvNyYierO
+	 v4+nDwYQ9qikUV0hheLDyc3L3TONO5aMMSV7WFC4FOtbr6Sv6YvsxgERcmDAR2q6kbGPN
+	 jm2gq3PoMLT8+5n/ASXrZjBwnAzTUTuYtSkZ2+eTQcxq1shb49kX42fedI5qHlYo4fQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C01691F0089A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 53AA21F00896;
 	Mon, 30 Nov 2026 22:01:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796076130;
-	bh=uK37ajim6ceaBhsKKt3DVS5LEbIRJv2hbPdjFEm2DCM=;
+	s=k20260515; t=1796076123;
+	bh=MX07Zh4s6x08LbmEVZL4IBRQK0hLOE7eMcsJKbsKk70=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gztUxuHSsOMCs8I2r9HTV9F8bDYD78I+XBcKz/IzlpUM0QNW682ilGYxG95Fhbm8O
-	 XLyWlv91CJrv+ZpAcfg64ei66U2exPv+6/2VMOWFWsWxBUCilftBJbyvYAMdRxGv6s
-	 nxDsiAJpAlfrsSFVeaQt0rxzhDu0QYaUNypRDZJZC2p/d0A+L16tUEUBs25HQC4zox
-	 pluflSGdpvRhidqvyIBpHjwMdMRZKaNUmaoVAH7Ks8NqXmAD28fNDuKskHSLkX7vPi
-	 oNlozk4ldYs6k7WkOY5ZeDJxU4scp5+A1rsLwg1DLrcK4Y1TeLSauNI9M6RjDJ0Bea
-	 HQHbPJs8Xh7Lg==
+	b=ZrJBaQoT9tiV3+op/c7aYyUpJkyFmmKQg/aKGTlSbbcPXmZV9GH+toFcPz6/9jPtG
+	 lQNqjAgbtbOKDbDI1G3VEL2DnagC4dxjbjAQAsGUhDM6+Y2rozcuJLgEI54L9O5T0n
+	 sHVjlL9aBgChokeisSvDdcTw5lbBbnL2x1xP/vu/fh2tMohlYpPuVMVrEnKaP7Hmir
+	 jkar5Y+JUS5m6W75Z9YlqIrpa17jhJy4Y0IOJbtlpjJH2n5ChfiXfeG50WotAkUDt1
+	 tiOiZmvfh3mrNjGgB2yLqs7unG9xv1YzVc5qSIIHFs5TVpPj/Fs4kT4Z6Cv6yZrlWi
+	 vtP14NzD0YEmA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A4A94EA50;
-	Mon, 30 Nov 2026 22:01:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D60F94EA35;
+	Mon, 30 Nov 2026 22:01:57 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 30 Nov 2026 22:01:48 +0000
-Subject: [PATCH 4/5] mmc: meson_gx_mmc: support DDR52 on boards that ask for it
+Date: Mon, 30 Nov 2026 22:01:45 +0000
+Subject: [PATCH 1/5] mmc: meson_gx_mmc: add the amlogic,adj-delay property
 MIME-Version: 1.0
-Message-Id: <20261130-n2-emmc-adj-ddr52-v1-4-95dbefeda608@iav.lv>
+Message-Id: <20261130-n2-emmc-adj-ddr52-v1-1-95dbefeda608@iav.lv>
 References: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
 In-Reply-To: <20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -65,13 +65,13 @@ Cc: Tom Rini <trini@konsulko.com>,
  Tanmay Kathpalia <tanmay.kathpalia@altera.com>, Nick Xie <nick@khadas.com>, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4399; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5444; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=1uN3+J6fL5vjLHJOOiJRcuPuG1Y1El5YPcWfjAwKX5A=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8n0K+fvC6mnql/N2G2p8rZv5cpWsrVhXBI1V/XSav5
- 1OHC4dwRykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZjI88sMf6WeOcvI7qjZ3bLU
- Sz7e9qEer2vQ/oO73s82PZv+Q/J+biUjw7dTd7eeNzK6zp6ncPSjjqT0IfPGpEh/448rFka9t3H
- jZwIA
+ bh=jsih/rD8qrFaeQbK4GaG07JTGe5Ha8wHN0LmNnOGyqc=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8n4K+2W+S2Wg85e/hj4Kx08wEHs95x+nEePjorD3dK
+ z2SknvWdpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJzDdl+O+eUH9YeRbXh9Zv
+ 23gMQzYrHCy+w5v59JSdYjGnbNOn85WMDG+3rz2yNm6qpWFW7brcJxvfHD+wduWf8ipm5nse777
+ ++8oKAA==
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -81,129 +81,164 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <u-boot-amlogic.groups.io>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <u-boot-amlogic@groups.io>; Mon, 07 Dec 2026 10:48:34 -0000
-X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3167
+X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3168
 
 From: Igor Velkov <iav@iav.lv>
 
-mmc_of_parse() turns "mmc-ddr-1_8v" into the MMC_DDR_52 host capability
-and the MMC core tries DDR52 before high speed 52 MHz mode. The driver
-never set CFG_DDR, so these attempts always failed; on ODROID-N2 the core
-ends up in high speed mode.
+The driver does not write the ADJUST register, so input resampling stays
+as the previous boot stage left it.
 
-When the core selects a DDR mode, set CFG_DDR while the clock is stopped
-and double the module clock, as the Linux driver does.
+Add a U-Boot-only "amlogic,adj-delay" property. When a controller node
+has it, write ADJUST with ADJ_EN set and the value as ADJ_DELAY each time
+the driver programs the clock. The other ADJUST bits are written as zero.
+ADJ_DELAY counts cycles of the controller source clock: 1 GHz for card
+clocks above 16 MHz, 24 MHz otherwise. Reject a value that does not fit
+the field. Without the property the driver does not write ADJUST.
 
-Without the U-Boot-only "u-boot,mmc-ddr52" property on the controller
-node, drop MMC_DDR_52 from the host capabilities, so the core does not
-try DDR52 on boards that did not ask for it. Boards without the property
-lose only the failed DDR52 attempts. DDR52 is tested only on ODROID-N2
-and N2+. SPL does not use DDR52 either way.
+ADJUST is at offset 0x08 on GX and at 0x0c on the other SoCs, as in the
+Linux driver. Give "amlogic,meson-axg-mmc" its own driver data to tell
+the two apart.
+
+Linux enables resampling only from its HS200/UHS tuning and turns it off
+in legacy, high speed and DDR52 modes (meson_mmc_check_resampling()).
+This driver has no tuning, hence a fixed value from the devicetree.
 
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- .../mmc/amlogic,meson-gx-mmc.txt                   |  6 ++++++
- drivers/mmc/meson_gx_mmc.c                         | 24 +++++++++++++++++-----
- drivers/mmc/meson_gx_mmc.h                         |  1 +
- 3 files changed, 26 insertions(+), 5 deletions(-)
+ .../mmc/amlogic,meson-gx-mmc.txt                   | 20 ++++++++++++++++++
+ drivers/mmc/meson_gx_mmc.c                         | 24 +++++++++++++++++++++-
+ drivers/mmc/meson_gx_mmc.h                         |  8 ++++++++
+ 3 files changed, 51 insertions(+), 1 deletion(-)
 
 diff --git a/doc/device-tree-bindings/mmc/amlogic,meson-gx-mmc.txt b/doc/device-tree-bindings/mmc/amlogic,meson-gx-mmc.txt
-index 7f7ca5e2b97..25ada6f2a95 100644
---- a/doc/device-tree-bindings/mmc/amlogic,meson-gx-mmc.txt
+new file mode 100644
+index 00000000000..7f7ca5e2b97
+--- /dev/null
 +++ b/doc/device-tree-bindings/mmc/amlogic,meson-gx-mmc.txt
-@@ -13,8 +13,14 @@ Optional properties:
-   module clock) at the rates in use. Without this property the driver does
-   not write the ADJUST register.
- 
-+* u-boot,mmc-ddr52: boolean, let the driver use the DDR52 mode that
-+  "mmc-ddr-1_8v" or "mmc-ddr-1_2v" declares. In DDR modes the module clock
-+  is twice the card clock. Without this property the driver does not use
-+  DDR52.
+@@ -0,0 +1,20 @@
++Amlogic SD/eMMC controller, U-Boot specific properties
 +
- Example:
- 
- &sd_emmc_c {
- 	amlogic,adj-delay = <4>;
-+	u-boot,mmc-ddr52;
- };
++These properties extend the binding in
++dts/upstream/Bindings/mmc/amlogic,meson-gx-mmc.yaml.
++
++Optional properties:
++
++* amlogic,adj-delay: input resampling delay, 0..63. Each time the driver
++  programs the clock it writes the ADJUST register with ADJ_EN set, this
++  value as ADJ_DELAY and the other bits zero. The unit is one cycle of the
++  controller source clock: 1 GHz for module clocks above 16 MHz, 24 MHz
++  otherwise. Useful values are below the clock divider (source clock /
++  module clock) at the rates in use. Without this property the driver does
++  not write the ADJUST register.
++
++Example:
++
++&sd_emmc_c {
++	amlogic,adj-delay = <4>;
++};
 diff --git a/drivers/mmc/meson_gx_mmc.c b/drivers/mmc/meson_gx_mmc.c
-index 9139f88c2dc..8ca56e041fb 100644
+index b5b4e60d8ec..49d16244829 100644
 --- a/drivers/mmc/meson_gx_mmc.c
 +++ b/drivers/mmc/meson_gx_mmc.c
-@@ -49,23 +49,26 @@ static void meson_mmc_config_clock(struct mmc *mmc)
+@@ -12,6 +12,8 @@
+ #include <mmc.h>
+ #include <asm/io.h>
+ #include <asm/gpio.h>
++#include <dm/device_compat.h>
++#include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/log2.h>
+ #include "meson_gx_mmc.h"
+@@ -45,6 +47,7 @@ static inline void meson_write(struct mmc *mmc, uint32_t val, int offset)
+ 
+ static void meson_mmc_config_clock(struct mmc *mmc)
  {
- 	struct meson_mmc_plat *pdata = mmc->priv;
++	struct meson_mmc_plat *pdata = mmc->priv;
  	uint32_t meson_mmc_clk = 0;
--	unsigned int clk, clk_src, clk_div;
-+	unsigned int clk, clk_src, clk_div, rate;
- 	u32 cfg;
+ 	unsigned int clk, clk_src, clk_div;
  
- 	if (!mmc->clock)
- 		return;
- 
-+	/* DDR modes need a module clock of twice the card clock */
-+	rate = mmc->ddr_mode ? mmc->clock * 2 : mmc->clock;
-+
- 	/* TOFIX This should use the proper clock taken from DT */
- 
- 	/* 1GHz / CLK_MAX_DIV = 15,9 MHz */
--	if (mmc->clock > 16000000) {
-+	if (rate > 16000000) {
- 		clk = SD_EMMC_CLKSRC_DIV2;
- 		clk_src = CLK_SRC_DIV2;
- 	} else {
- 		clk = SD_EMMC_CLKSRC_24M;
- 		clk_src = CLK_SRC_24M;
- 	}
--	clk_div = DIV_ROUND_UP(clk, mmc->clock);
-+	clk_div = DIV_ROUND_UP(clk, rate);
- 
- 	/*
- 	 * SM1 SoCs doesn't work fine over 50MHz with CLK_CO_PHASE_180
-@@ -89,10 +92,16 @@ static void meson_mmc_config_clock(struct mmc *mmc)
+@@ -85,6 +88,9 @@ static void meson_mmc_config_clock(struct mmc *mmc)
  	meson_mmc_clk |= clk_src;
  	meson_mmc_clk |= clk_div;
  
--	/* As in Linux: stop the clock while the rate changes */
-+	/* As in Linux: stop the clock, then set the DDR mode and the rate */
- 	cfg = meson_read(mmc, MESON_SD_EMMC_CFG) | CFG_STOP_CLOCK;
- 	meson_write(mmc, cfg, MESON_SD_EMMC_CFG);
- 
-+	if (mmc->ddr_mode)
-+		cfg |= CFG_DDR;
-+	else
-+		cfg &= ~CFG_DDR;
-+	meson_write(mmc, cfg, MESON_SD_EMMC_CFG);
++	if (pdata->adjust)
++		meson_write(mmc, pdata->adjust, pdata->adjust_reg);
 +
- 	if (pdata->adjust)
- 		meson_write(mmc, pdata->adjust, pdata->adjust_reg);
+ 	meson_write(mmc, meson_mmc_clk, MESON_SD_EMMC_CLOCK);
+ }
  
-@@ -384,8 +393,13 @@ static int meson_mmc_probe(struct udevice *dev)
- 	if (ret)
- 		return ret;
+@@ -314,6 +320,7 @@ static int meson_mmc_of_to_plat(struct udevice *dev)
+ {
+ 	struct meson_mmc_plat *pdata = dev_get_plat(dev);
+ 	fdt_addr_t addr;
++	u32 delay;
  
-+	/* Use DDR52 only on the boards that ask for it */
-+	if (!dev_read_bool(dev, "u-boot,mmc-ddr52"))
-+		cfg->host_caps &= ~MMC_MODE_DDR_52MHz;
+ 	addr = dev_read_addr(dev);
+ 	if (addr == FDT_ADDR_T_NONE)
+@@ -321,6 +328,21 @@ static int meson_mmc_of_to_plat(struct udevice *dev)
+ 
+ 	pdata->regbase = (void *)addr;
+ 
++	if (!dev_read_u32(dev, "amlogic,adj-delay", &delay)) {
++		if (delay > FIELD_MAX(ADJUST_ADJ_DELAY_MASK)) {
++			dev_err(dev, "amlogic,adj-delay %u is out of range\n",
++				delay);
++			return -EINVAL;
++		}
 +
- 	if (IS_ENABLED(CONFIG_SPL_BUILD)) {
--		cfg->host_caps &= ~(MMC_MODE_HS_52MHz | MMC_MODE_HS);
-+		cfg->host_caps &= ~(MMC_MODE_HS_52MHz | MMC_MODE_HS |
-+				    MMC_MODE_DDR_52MHz);
- 		cfg->f_max = 6000000; /* 6 MHz */
- 		cfg->b_max = 127; /* max 128 - 1 block */
- 	}
++		pdata->adjust = ADJUST_ADJ_EN |
++				FIELD_PREP(ADJUST_ADJ_DELAY_MASK, delay);
++		if (meson_gx_mmc_is_compatible(dev, MMC_COMPATIBLE_GX))
++			pdata->adjust_reg = MESON_SD_EMMC_ADJUST;
++		else
++			pdata->adjust_reg = MESON_SD_EMMC_V3_ADJUST;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -400,7 +422,7 @@ int meson_mmc_bind(struct udevice *dev)
+ 
+ static const struct udevice_id meson_mmc_match[] = {
+ 	{ .compatible = "amlogic,meson-gx-mmc", .data = MMC_COMPATIBLE_GX },
+-	{ .compatible = "amlogic,meson-axg-mmc", .data = MMC_COMPATIBLE_GX },
++	{ .compatible = "amlogic,meson-axg-mmc", .data = MMC_COMPATIBLE_AXG },
+ 	{ .compatible = "amlogic,meson-sm1-mmc", .data = MMC_COMPATIBLE_SM1 },
+ 	{ /* sentinel */ }
+ };
 diff --git a/drivers/mmc/meson_gx_mmc.h b/drivers/mmc/meson_gx_mmc.h
-index 54d7381a0ad..9ed9a75bb19 100644
+index 8974b78f559..67babac123d 100644
 --- a/drivers/mmc/meson_gx_mmc.h
 +++ b/drivers/mmc/meson_gx_mmc.h
-@@ -46,6 +46,7 @@ enum meson_gx_mmc_compatible {
+@@ -11,6 +11,7 @@
+ 
+ enum meson_gx_mmc_compatible {
+ 	MMC_COMPATIBLE_GX,
++	MMC_COMPATIBLE_AXG,
+ 	MMC_COMPATIBLE_SM1,
+ };
+ 
+@@ -35,6 +36,11 @@ enum meson_gx_mmc_compatible {
+ #define   CLK_TX_PHASE_270		(3 << 10)
+ #define   CLK_ALWAYS_ON			BIT(24)
+ 
++#define MESON_SD_EMMC_ADJUST		0x08
++#define MESON_SD_EMMC_V3_ADJUST		0x0c
++#define   ADJUST_ADJ_EN			BIT(13)
++#define   ADJUST_ADJ_DELAY_MASK		GENMASK(21, 16)	/* source clock cycles */
++
+ #define MESON_SD_EMMC_CFG		0x44
+ #define   CFG_BUS_WIDTH_MASK		GENMASK(1, 0)
  #define   CFG_BUS_WIDTH_1		0
- #define   CFG_BUS_WIDTH_4		1
- #define   CFG_BUS_WIDTH_8		2
-+#define   CFG_DDR			BIT(2)
- #define   CFG_BL_LEN_MASK		GENMASK(7, 4)
- #define   CFG_BL_LEN_SHIFT		4
- #define   CFG_BL_LEN_512		(9 << 4)
+@@ -89,6 +95,8 @@ struct meson_mmc_plat {
+ 	struct mmc mmc;
+ 	void *regbase;
+ 	void *w_buf;
++	u32 adjust;	/* ADJUST value to write at adjust_reg, 0: none */
++	int adjust_reg;
+ };
+ 
+ #endif
 
 -- 
 2.43.0
