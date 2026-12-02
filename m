@@ -1,48 +1,159 @@
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.43765.1796076308718641740
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.33338.1796207624741777769
  for <u-boot-amlogic@groups.io>;
- Mon, 30 Nov 2026 14:05:09 -0800
+ Wed, 02 Dec 2026 02:33:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: signature did not verify: crypto/rsa: verification error" header.i=@iav.lv header.s=zoho header.b=JlZjHU1t;
- spf=pass (domain: iav.lv, ip: 136.143.169.15, mailfrom: iav@iav.lv)
-ARC-Seal: i=1; a=rsa-sha256; t=1796076302; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=lIvR08YX6yc03OrcJoPyi1C9yqF8JgYtR6cmcdLrUBlr4Iqij8meOmEIoHeQXPOqXGFdCNxOt2mCVyPze0n29pgdwlUomfoFm6/5q9G2Jv6A6pxO5wK/ajVpfNI5Cap+Pej/l0F5SBUHPWwx0ejtKQcsL1j6w3H5mkaUeiy0F6c=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796076302; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=uMKGHzJMT1JVd+W+MiJAIk4j6RfQC1GyaNdsitV9Ruc=; 
-	b=HNTEXWlmguBr+sdpBMVkgTeKYqbdScwlU11rCsRBX49+nhPV0yE/hIBrWbSWcUCXF/W1ETSvXczFFrtRFZCajccJCtcc/qw+54iuX3awpesb+lhXoEBlq0/FPJTHW1JwYwQaT4N6YEuHHbNSr4pPMp4S8SDeym+T0VLGMI+n8ZE=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=JlZjHU1tiQmTRJUZctpyqybCeK5Ct769HcSy1EyhwCh3/HOGNeBsnxJFIBOgpKNGdGREHUyWjTf3h2Se29Kq1a2M+hGn0+V9ttDl7oYlsbl8dXbRywf29pC+rIQ0iu/jWJT39OJB6PG12KP7uPTd98wxNY0P3gZIUSvI2zYy2B0=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=uMKGHzJMT1JVd+W+MiJAIk4j6RfQC1GyaNdsitV9Ruc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1796076300407115.2093895244451;
-	Mon, 30 Nov 2026 23:05:00 +0100 (CET)
-Date: Mon, 30 Nov 2026 22:04:59 +0000
-From: Igor Velkov <iav@iav.lv>
-To: Sean Anderson <sanderson@brivo.com>, Neil Armstrong <neil.armstrong@linaro.org>, u-boot-amlogic@groups.io, u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Peng Fan <peng.fan@nxp.com>, Jaehoon Chung <jh80.chung@samsung.com>, Nick Xie <nick@khadas.com>
-Subject: Re: [PATCH] arm: dts: meson-g12b-odroid-n2-u-boot: limit the eMMC to 40 MHz
-Message-ID: <20261201-withdraw-n2-emmc-40mhz-1@iav.lv>
-In-Reply-To: <f23ac140-b25e-46c7-a201-5c72103751e0@brivo.com>
-References: <20261128-n2-emmc-40mhz-v1-1-fbfa199affdd@iav.lv> <f23ac140-b25e-46c7-a201-5c72103751e0@brivo.com>
+ dkim=pass header.i=@amarulasolutions.com header.s=google header.b=bKcxOj1T;
+ spf=pass (domain: amarulasolutions.com, ip: 209.85.218.51, mailfrom: dario.binacchi@amarulasolutions.com)
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4d5b2db4bbso2226085266b.0
+        for <u-boot-amlogic@groups.io>; Wed, 02 Dec 2026 02:33:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1796207623; x=1796812423; darn=groups.io;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=u0n+YNFcmMyOeqNS629GEoFYUxyDiF7wnnMtBbUZqLM=;
+        b=bKcxOj1Tdl9lDQP4tGHNZ6p5O7my13E26ulGK3t7srjAaIt5muVdMROtppohAWgoqD
+         7tAMW0BhMbjXtZZlgBQiIejFG6Yu5nVoZCXSYGlk/KtGczVUs8wnYIR67xjsU6rXrx3K
+         EHrmfO6DyquBR+tDL4orQ3nkSUI38maTXD6IM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207623; x=1796812423;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u0n+YNFcmMyOeqNS629GEoFYUxyDiF7wnnMtBbUZqLM=;
+        b=NCuyj0A/4oSewqLM6QhJ8/FsWRj3bxQZCr6MtoTrTEGvumWjUvq59NAcfoQEpsCuxZ
+         Dbkjx9L3X+2hpOLxQqs3vsGDxRoqrd8dIDcqVUcJpt1CITRLq5S5pwsJkrDgUKg7FPPD
+         WIe0CbLF/J7DnxTBv8IlXmwP7g2KpgPn2CiPpLLXHbBV7AyLoUI+WEcuS7xWjGaSPpmE
+         hBTRD3pC6gAVAgr0HQ9+OF6CDOQAhmRvqxsueVTxOGp1E308Wu6qxbyXIAgzgT5RIV4T
+         6mTwSvMVcdPlSnTaE2qxrtPbPALhG6yuEwBpNa4AtlAUAAuXw9qEv1fZiKcBKmXJK4x+
+         9RRg==
+X-Forwarded-Encrypted: i=1; AL+hErEasPCJw+vaXBUn587HbE+8keiTTIWdsb0k9u5anYV+81QU/oOWjCvTO0dhRVmfFNfh7eQ38hv3FokIB1qhiQ==@groups.io
+X-Gm-Message-State: APuU4Z8ihSepWnaVRLk7HtOTJS+OrLNHoF5tfzHgYeWWhoE6FOiR832z
+	PcfdMALwU7gPoAQy/BqjSIPXyHKou5zbIxDP9aT0MeJb1QCwsl8J6FK358O0YzMDKRjWFawLW2O
+	dAAYJ
+X-Gm-Gg: AZFdTZc9LyRgZVsI0juaAwXHQUuP5jHjyqewcmdDbglRyBKnd7PLKqt6roFQPLYR+u4
+	pCRWhD4Xwwve4v0KQwd40IjA2aVibDDDJHTTdVt5M2CvrEO/y1Am0sV3QvnLE3R5OSAIw/9lSrS
+	BmWHaR2yNLcWsS7hqjcJtF8D5FZcfkzehaA+3INdkMxOz+iHCjm+rKivbayD79HTs8dKyPRBYjK
+	LxHc4BBaZ5o+RCESJpQH4WgaXxhAoRSIjnQe/uWePyHLhCnx/3kbOXWQmz/hVhF4haakSdFBqo5
+	pbgLaQWNWYQP/gmYtoyI47uZ9lyJNjzJ0qJwWCRyGM4j1jivhSyQ1kKzb5cXvN5v8zvStyuCyxA
+	3MfR+88vEPnMVfgh1578bmqabQOr6c/CkvA+588TFitrYr78rJn/mTuUN1ZSH0fBq9wSpo98VIy
+	Ki1cdb3E4fN7L8TFxKmoCzdtVpiIlKu/nRsA4BtndWxvMC2Ufc7Vcm4ICcOpbHHubUJb/Alpp4o
+	5SNGggvA1A4uhTQ0r/66paQyJXkEDZL59YeDy5rfN3DuSJb/38rHi2GlZdcFEv30HZv8xlnMXsc
+	uhDcZwKN55RrzxC5lVYr15prTN/P6DS8/E8BCjDPWeTEONzRm60BPEx7qvx88SCdauoYauA9MCH
+	l0opYM+RRuvowA/CfROJh
+X-Received: by 2002:a05:600c:c086:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbab2c6d69mr310779525e9.8.1796207272155;
+        Wed, 02 Dec 2026 02:27:52 -0800 (PST)
+Return-Path: <dario.binacchi@amarulasolutions.com>
+Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm366823865e9.13.2026.12.02.02.27.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:27:51 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Heiko Schocher <hs@nabladev.com>,
+	linux-amarula@amarulasolutions.com,
+	Peng Fan <peng.fan@nxp.com>,
+	simon.holesch@bshg.com,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Valeriy.Yatsenko@bshg.com,
+	Leonhard Hesse <leonhard.hesse@bshg.com>,
+	michael@amarulasolutions.com,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Liu Ying <victor.liu@nxp.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <narmstrong@baylibre.com>,
+	=?UTF-8?q?Guido=20G=C3=BCnther?= <agx@sigxcpu.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Joe Hershberger <joe.hershberger@ni.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Tom Rini <trini@konsulko.com>,
+	u-boot-amlogic@groups.io
+Subject: [PATCH v3 17/26] phy: dphy: Correct clk_pre parameter
+Date: Wed,  2 Dec 2026 11:26:28 +0100
+Message-ID: <20261202102716.572884-18-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
+References: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 List-Id: <u-boot-amlogic.groups.io>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <u-boot-amlogic@groups.io>; Mon, 07 Dec 2026 10:48:34 -0000
-X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3169
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <u-boot-amlogic@groups.io>; Mon, 07 Dec 2026 10:48:44 -0000
+X-Groupsio-URL: https://groups.io/g/u-boot-amlogic/message/3171
+Content-Type: text/plain; charset="utf-8"
 
-On 11/30/26 9:30 AM, Sean Anderson wrote:
-> Reviewed-by: Sean Anderson <sanderson@brivo.com>
+From: Michael Trimarchi <michael@amarulasolutions.com>
 
-Thanks, Sean. Please drop this patch all the same: the eMMC fails at
-50 MHz on the input sampling point, not on the clock rate. With input
-resampling the N2 and N2+ run 8-bit high speed at 52 MHz, so the
-40 MHz limit is not needed. The replacement is "mmc: meson_gx_mmc:
-resample and DDR52 for the ODROID-N2 eMMC"
-<20261130-n2-emmc-adj-ddr52-v1-0-95dbefeda608@iav.lv>.
+Upstream linux commit 9a8406ba1a9a29.
 
---
-Igor Velkov <iav@iav.lv>
+The D-PHY specification (v1.2) explicitly mentions that the T-CLK-PRE
+parameter's unit is Unit Interval(UI) and the minimum value is 8.  Also,
+kernel doc of the 'clk_pre' member of struct phy_configure_opts_mipi_dphy
+mentions that it should be in UI.  However, the dphy core driver wrongly
+sets 'clk_pre' to 8000, which seems to hint that it's in picoseconds.
+
+So, let's fix the dphy core driver to correctly reflect the T-CLK-PRE
+parameter's minimum value according to the D-PHY specification.
+
+I'm assuming that all impacted custom drivers shall program values in
+TxByteClkHS cycles into hardware for the T-CLK-PRE parameter.  The D-PHY
+specification mentions that the frequency of TxByteClkHS is exactly 1/8
+the High-Speed(HS) bit rate(each HS bit consumes one UI).  So, relevant
+custom driver code is changed to program those values as
+DIV_ROUND_UP(cfg->clk_pre, BITS_PER_BYTE), then.
+
+Note that I've only tested the patch with RM67191 DSI panel on i.MX8mq EVK.
+Help is needed to test with other i.MX8mq, Meson and Rockchip platforms,
+as I don't have the hardwares.
+
+Tested-by: Liu Ying <victor.liu@nxp.com> # RM67191 DSI panel on i.MX8mq EVK
+Reviewed-by: Andrzej Hajda <andrzej.hajda@intel.com>
+Reviewed-by: Neil Armstrong <narmstrong@baylibre.com> # for phy-meson-axg-mipi-dphy.c
+Tested-by: Neil Armstrong <narmstrong@baylibre.com> # for phy-meson-axg-mipi-dphy.c
+Tested-by: Guido Günther <agx@sigxcpu.org> # Librem 5 (imx8mq) with it's rather picky panel
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Signed-off-by: Liu Ying <victor.liu@nxp.com>
+Link: https://lore.kernel.org/r/20220124024007.1465018-1-victor.liu@nxp.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+---
+
+(no changes since v1)
+
+ drivers/phy/meson-axg-mipi-dphy.c | 2 +-
+ drivers/phy/phy-core-mipi-dphy.c  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/phy/meson-axg-mipi-dphy.c b/drivers/phy/meson-axg-mipi-dphy.c
+index 3f89de19970b..fb10ccca6ac1 100644
+--- a/drivers/phy/meson-axg-mipi-dphy.c
++++ b/drivers/phy/meson-axg-mipi-dphy.c
+@@ -237,7 +237,7 @@ static int phy_meson_axg_mipi_dphy_power_on(struct phy *phy)
+ 		     (DIV_ROUND_UP(priv->config.clk_zero, temp) << 16) |
+ 		     (DIV_ROUND_UP(priv->config.clk_prepare, temp) << 24));
+ 	regmap_write(priv->regmap, MIPI_DSI_CLK_TIM1,
+-		     DIV_ROUND_UP(priv->config.clk_pre, temp));
++		     DIV_ROUND_UP(priv->config.clk_pre, BITS_PER_BYTE));
+ 
+ 	regmap_write(priv->regmap, MIPI_DSI_HS_TIM,
+ 		     DIV_ROUND_UP(priv->config.hs_exit, temp) |
+diff --git a/drivers/phy/phy-core-mipi-dphy.c b/drivers/phy/phy-core-mipi-dphy.c
+index 79cab9125002..27cff85709d9 100644
+--- a/drivers/phy/phy-core-mipi-dphy.c
++++ b/drivers/phy/phy-core-mipi-dphy.c
+@@ -36,7 +36,7 @@ static int phy_mipi_dphy_calc_config(unsigned long pixel_clock,
+ 
+ 	cfg->clk_miss = 0;
+ 	cfg->clk_post = 60000 + 52 * ui;
+-	cfg->clk_pre = 8000;
++	cfg->clk_pre = 8;
+ 	cfg->clk_prepare = 38000;
+ 	cfg->clk_settle = 95000;
+ 	cfg->clk_term_en = 0;
+-- 
+2.43.0
+
